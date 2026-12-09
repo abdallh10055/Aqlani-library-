@@ -1,0 +1,253 @@
+{
+  "id": "a-journey-through-time",
+  "title": "A Journey Through Time",
+  "titleAr": "رحلة عبر الزمن",
+  "emoji": "🏛️",
+  "color": "#2563eb",
+  "chapters": [
+    {
+      "title": "Introduction",
+      "titleAr": "المقدمة",
+      "keywords": [
+        "museum",
+        "archaeological",
+        "artifacts",
+        "civilization"
+      ],
+      "paragraphs": [
+        {
+          "text": "Since the Grand Egyptian Museum opened its doors to the public on 4 November 2025, it has been described as the largest archaeological museum in the world.",
+          "ar": "منذ أن فتح المتحف المصري الكبير أبوابه للجمهور في 4 نوفمبر 2025، وُصف بأنه أكبر متحف أثري في العالم."
+        },
+        {
+          "text": "Located near the famous Pyramids of Giza, the museum covers 45,000 square meters and houses more than 100,000 artifacts from ancient Egypt.",
+          "ar": "يقع المتحف بالقرب من أهرامات الجيزة الشهيرة، ويمتد على مساحة 45,000 متر مربع ويضم أكثر من 100,000 قطعة أثرية من مصر القديمة."
+        },
+        {
+          "text": "Among these treasures is the complete collection of Tutankhamun, displayed together for the first time in history.",
+          "ar": "ومن بين هذه الكنوز المجموعة الكاملة لتوت عنخ آمون، المعروضة معاً لأول مرة في التاريخ."
+        },
+        {
+          "text": "The impressive Grand Staircase alone features 87 colossal royal statues, arranged in chronological order.",
+          "ar": "الدرج الكبير المثير للإعجاب وحده يضم 87 تمثالاً ملكياً ضخماً، مرتبة بترتيب زمني."
+        }
+      ]
+    },
+    {
+      "title": "Design",
+      "titleAr": "التصميم",
+      "keywords": [
+        "curators",
+        "designing",
+        "dynasties",
+        "multilingual"
+      ],
+      "paragraphs": [
+        {
+          "text": "Designing a museum of this scale is no simple task.",
+          "ar": "تصميم متحف بهذا الحجم ليس مهمة سهلة."
+        },
+        {
+          "text": "Curators must make careful decisions about which objects to display and what stories to tell.",
+          "ar": "يجب على أمناء المتحف اتخاذ قرارات دقيقة حول القطع التي يعرضونها والقصص التي يحكونها."
+        },
+        {
+          "text": "At the GEM, the journey begins in prehistory and moves forward through the great dynasties of ancient Egypt.",
+          "ar": "في المتحف المصري الكبير، تبدأ الرحلة من ما قبل التاريخ وتتقدم عبر الأسر العظيمة في مصر القديمة."
+        },
+        {
+          "text": "Multilingual labels, interactive screens, and guided tours make the experience enjoyable for visitors of all ages.",
+          "ar": "اللافتات متعددة اللغات والشاشات التفاعلية والجولات المصحوبة بمرشد تجعل التجربة ممتعة للزوار من جميع الأعمار."
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "titleAr": "التعليم",
+      "keywords": [
+        "education",
+        "heritage",
+        "students",
+        "memorable"
+      ],
+      "paragraphs": [
+        {
+          "text": "One of the most exciting aspects of the GEM is its strong focus on education.",
+          "ar": "أحد أكثر جوانب المتحف المصري الكبير إثارة هو تركيزه القوي على التعليم."
+        },
+        {
+          "text": "School trips, workshops, and special programs are available to students across Egypt.",
+          "ar": "الرحلات المدرسية وورش العمل والبرامج الخاصة متاحة للطلاب في جميع أنحاء مصر."
+        },
+        {
+          "text": "They give young people the opportunity to connect with their heritage in a hands-on and memorable way.",
+          "ar": "تمنح الشباب فرصة للتواصل مع تراثهم بطريقة عملية لا تُنسى."
+        },
+        {
+          "text": "Unlike many museums that are mainly designed for tourists, the GEM plays an important educational role for Egyptian students.",
+          "ar": "على عكس العديد من المتاحف المصممة أساساً للسياح، يلعب المتحف المصري الكبير دوراً تعليمياً مهماً للطلاب المصريين."
+        }
+      ]
+    },
+    {
+      "title": "Science",
+      "titleAr": "العلم والحفاظ",
+      "keywords": [
+        "conservation",
+        "science",
+        "technology",
+        "landmark"
+      ],
+      "paragraphs": [
+        {
+          "text": "The GEM is not only a place to view ancient objects; it is also a space where science and conservation come together.",
+          "ar": "المتحف المصري الكبير ليس مكاناً لمشاهدة القطع القديمة فقط، بل هو أيضاً مساحة يجتمع فيها العلم والحفاظ على الآثار."
+        },
+        {
+          "text": "Conservation laboratories inside the museum allow experts to study and restore artifacts using the latest technology.",
+          "ar": "معامل الترميم داخل المتحف تسمح للخبراء بدراسة وترميم القطع الأثرية باستخدام أحدث التقنيات."
+        },
+        {
+          "text": "The collection continues to grow, develop, and surprise its visitors.",
+          "ar": "المجموعة تستمر في النمو والتطور ومفاجأة زوارها."
+        },
+        {
+          "text": "The museum has firmly established itself as an important cultural landmark.",
+          "ar": "أثبت المتحف نفسه بقوة كمعلم ثقافي مهم."
+        }
+      ]
+    }
+  ],
+  "dictionary": {
+    "museum": [
+      "متحف",
+      "mjuːˈziː.əm",
+      "noun"
+    ],
+    "opened": [
+      "فتح",
+      "ˈoʊ.pənd",
+      "verb"
+    ],
+    "archaeological": [
+      "أثري",
+      "ˌɑːr.ki.əˈlɒdʒ.ɪ.kəl",
+      "adjective"
+    ],
+    "located": [
+      "يقع",
+      "ˈloʊ.keɪ.tɪd",
+      "verb"
+    ],
+    "pyramids": [
+      "أهرامات",
+      "ˈpɪr.ə.mɪdz",
+      "noun"
+    ],
+    "covers": [
+      "يغطي",
+      "ˈkʌv.ərz",
+      "verb"
+    ],
+    "houses": [
+      "يضم",
+      "ˈhaʊ.zɪz",
+      "verb"
+    ],
+    "artifacts": [
+      "قطع أثرية",
+      "ˈɑːr.tɪ.fækts",
+      "noun"
+    ],
+    "treasures": [
+      "كنوز",
+      "ˈtreʒ.ərz",
+      "noun"
+    ],
+    "displayed": [
+      "معروض",
+      "dɪˈspleɪd",
+      "verb"
+    ],
+    "staircase": [
+      "درج كبير",
+      "ˈsteər.keɪs",
+      "noun"
+    ],
+    "chronological": [
+      "زمني",
+      "ˌkrɒn.əˈlɒdʒ.ɪ.kəl",
+      "adjective"
+    ],
+    "civilization": [
+      "حضارة",
+      "ˌsɪv.əl.aɪˈzeɪ.ʃən",
+      "noun"
+    ],
+    "designing": [
+      "تصميم",
+      "dɪˈzaɪ.nɪŋ",
+      "verb"
+    ],
+    "curators": [
+      "أمناء المتحف",
+      "kjʊˈreɪ.tərz",
+      "noun"
+    ],
+    "dynasties": [
+      "أسر حاكمة",
+      "ˈdaɪ.nə.stiz",
+      "noun"
+    ],
+    "multilingual": [
+      "متعدد اللغات",
+      "ˌmʌl.tiˈlɪŋ.ɡwəl",
+      "adjective"
+    ],
+    "interactive": [
+      "تفاعلي",
+      "ˌɪn.tərˈæk.tɪv",
+      "adjective"
+    ],
+    "education": [
+      "التعليم",
+      "ˌedʒ.ʊˈkeɪ.ʃən",
+      "noun"
+    ],
+    "heritage": [
+      "تراث",
+      "ˈher.ɪ.tɪdʒ",
+      "noun"
+    ],
+    "memorable": [
+      "لا يُنسى",
+      "ˈmem.ər.ə.bəl",
+      "adjective"
+    ],
+    "conservation": [
+      "الحفاظ / الترميم",
+      "ˌkɒn.sərˈveɪ.ʃən",
+      "noun"
+    ],
+    "laboratories": [
+      "معامل",
+      "ləˈbɒr.ə.tər.iz",
+      "noun"
+    ],
+    "technology": [
+      "التكنولوجيا",
+      "tekˈnɒl.ə.dʒi",
+      "noun"
+    ],
+    "landmark": [
+      "معلم بارز",
+      "ˈlænd.mɑːrk",
+      "noun"
+    ],
+    "established": [
+      "أثبت نفسه",
+      "ɪˈstæb.lɪʃt",
+      "verb"
+    ]
+  }
+}
