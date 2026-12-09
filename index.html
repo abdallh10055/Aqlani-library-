@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة عقلاني • عبدالله قريطم</title>
+<style>
+:root{--paper:#fdf8ec;--paper2:#fbf0d3;--ink:#1e1a14;--soft:#5a534a;--accent:#b45309;--accent2:#d97706;--border:#e7d7b0;--top:rgba(253,248,236,.96);--card:#fff}
+.dark{--paper:#151412;--paper2:#201e1a;--ink:#f5f1e8;--soft:#a8a29a;--accent:#fbbf24;--accent2:#f59e0b;--border:#3a352d;--top:rgba(21,20,18,.96);--card:#23211e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--top);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 10px;z-index:100}
+.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#b45309);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:none;cursor:pointer}
+.htitle{text-align:center;flex:1;min-width:0;padding:0 6px}.htitle .ar{font-size:14px;font-weight:900;color:var(--accent);line-height:1.2}.htitle .en{direction:ltr;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#b45309,#d97706,#2563eb,#dc2626);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconbtn{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:19px;cursor:pointer;color:var(--ink);flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.chapters{position:fixed;top:56px;left:0;right:0;height:38px;background:var(--top);border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center;overflow-x:auto;padding:0 8px;z-index:99;white-space:nowrap;scrollbar-width:none}
+.chapters::-webkit-scrollbar{display:none}.chapters button{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;flex:none}.chapters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:112px 14px 180px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
+h1{font-size:26px;line-height:1.4}h1 .en{direction:ltr;display:block;text-align:left}.sub{color:var(--soft);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.thumb{height:170px;border-radius:14px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:900;font-size:22px;position:relative;overflow:hidden;cursor:pointer}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.75))}.thumb span{position:relative;z-index:1}.thumb small{display:block;font-size:12px;font-weight:700;opacity:.9}.thumb .play{position:absolute;top:10px;left:10px;z-index:1;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px;font-size:12px}
+.meta{padding:10px 2px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}.meta b{font-size:15px}.meta span{font-size:12px;color:var(--soft)}
+.story{direction:ltr;text-align:left;font-size:19px;line-height:2.05}.story p{margin-bottom:14px}.story p.sent{cursor:pointer;border-radius:10px;padding:2px 4px}.story p.sent:hover{background:var(--paper2)}
+.w{cursor:pointer;padding:1px 3px;border-radius:6px;white-space:nowrap}.w:hover,.w.on{background:#fde68a;color:#111}.dark .w:hover,.dark .w.on{background:#854d0e;color:#fff}
+.hint{text-align:center;color:var(--soft);font-size:13px;margin:12px 0}.progress{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+.btn{border:1px solid var(--border);background:var(--paper2);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wordbar{position:fixed;left:10px;right:10px;bottom:12px;background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:12px 14px;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.18);display:none}.wordbar.show{display:block}
+.wordbar .top{display:flex;justify-content:space-between;gap:8px}.enword{direction:ltr;text-align:left;font-size:24px;font-weight:900;color:var(--accent)}.pron{direction:ltr;text-align:left;color:var(--soft);font-size:13px}.ar{font-size:18px;font-weight:800}.type{display:inline-block;background:var(--paper2);border:1px solid var(--border);padding:2px 8px;border-radius:99px;font-size:12px;margin-top:6px}.conj{margin-top:8px;background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.7}.conj span{direction:ltr;display:inline-block}.close{border:0;background:var(--paper2);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}.speak{border:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:8px}
+.sidebar{position:fixed;top:0;right:-320px;width:310px;max-width:88vw;height:100%;background:var(--card);border-left:1px solid var(--border);z-index:200;padding:18px;transition:.25s;overflow:auto}.sidebar.open{right:0}.sidebar h3{margin-bottom:10px}.sidebar .mini{font-size:13px;color:var(--soft);line-height:1.7}
+.story-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--paper2)}.story-item .c{width:48px;height:48px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:150}.overlay.show{display:block}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:22px 10px 40px}footer a{color:var(--accent);font-weight:800;text-decoration:none}
+</style></head><body>
+<header>
+<div class="logo" onclick="goHome()">ع</div>
+<div class="htitle"><div class="ar">عبدالله قريطم</div><div class="en" id="headerEn">Aqlani Library</div></div>
+<div style="display:flex;gap:6px"><button class="iconbtn" onclick="toggleSide(true)" title="الروايات">☰</button><a class="iconbtn" href="settings.html" title="الإعدادات">⚙️</a></div>
+</header>
+<nav class="chapters" id="chapters"></nav>
+<main id="main"></main>
+<div class="wordbar" id="wordbar"><div class="top"><div><div class="enword" id="wbWord"></div><div class="pron" id="wbPron"></div><div class="ar" id="wbAr"></div><div class="type" id="wbType"></div></div><button class="close" onclick="closeBar()">✕</button></div><div class="conj" id="wbConj" style="display:none"></div><div class="conj" id="wbSent" style="display:none"></div><button class="speak" onclick="speakWord()">🔊 اسمع النطق</button></div>
+<div class="overlay" id="overlay" onclick="toggleSide(false)"></div>
+<aside class="sidebar" id="sidebar"><h3>📚 كل الروايات</h3><div id="sideList"></div><p class="mini">اضغط على أي رواية لفتحها.<br>الإعدادات في صفحة مستقلة من زر ⚙️ فوق.</p></aside>
+<script>
+
+const LS='aqlani_library_v1', PROG='aqlani_prog_v1';
+function loadLib(){ return JSON.parse(localStorage.getItem(LS)||'[]') }
+function saveLib(l){ localStorage.setItem(LS, JSON.stringify(l)) }
+function seed(){
+  let lib = loadLib();
+  if(lib.length) return lib;
+  lib = [LAST_WORLD, JOURNEY];
+  saveLib(lib); return lib;
+}
+const LAST_WORLD = {
+  "id":"the-last-world","title":"The Last World","titleAr":"العالم الأخير","emoji":"🦕","color":"#b45309",
+  "chapters":[
+    {"title":"Chapter One","titleAr":"الفصل الأول","keywords":["world","journey","professor","dangerous"],"paragraphs":[
+      {"text":"Edward Malone was a young journalist in London.","ar":"كان إدوارد مالون صحفياً شاباً في لندن."},
+      {"text":"He wanted to prove himself and win the heart of the woman he loved.","ar":"كان يريد أن يثبت نفسه وأن يفوز بقلب المرأة التي أحبها."},
+      {"text":"One day, he met Professor Challenger, a strange and angry scientist.","ar":"في يوم من الأيام، قابل البروفيسور تشالنجر، وهو عالم غريب وغاضب."},
+      {"text":"The professor said he had found a lost world full of dinosaurs.","ar":"قال البروفيسور إنه وجد عالماً مفقوداً مليئاً بالديناصورات."},
+      {"text":"Nobody believed him, but Edward decided to join the dangerous journey.","ar":"لم يصدقه أحد، لكن إدوارد قرر أن ينضم إلى الرحلة الخطيرة."}
+    ]},
+    {"title":"Chapter Two","titleAr":"الفصل الثاني","keywords":["journey","river","forest","expedition"],"paragraphs":[
+      {"text":"The team travelled by ship and then by river into the deep forest.","ar":"سافر الفريق بالسفينة ثم بالنهر إلى داخل الغابة العميقة."},
+      {"text":"They carried food, maps, cameras, and guns for protection.","ar":"حملوا طعاماً وخرائط وكاميرات وبنادق للحماية."},
+      {"text":"After many days, they reached a huge cliff that touched the sky.","ar":"بعد أيام كثيرة، وصلوا إلى منحدر ضخم يلامس السماء."},
+      {"text":"Above the cliff, they believed, was the lost world.","ar":"وفوق المنحدر، كما اعتقدوا، كان العالم المفقود."}
+    ]},
+    {"title":"Chapter Three","titleAr":"الفصل الثالث","keywords":["dinosaur","discovered","dangerous","escape"],"paragraphs":[
+      {"text":"At last, they climbed to the top and saw living dinosaurs.","ar":"أخيراً، تسلقوا إلى القمة ورأوا ديناصورات حية."},
+      {"text":"The explorers could not believe their eyes.","ar":"لم يستطع المستكشفون تصديق أعينهم."},
+      {"text":"A huge dinosaur attacked the camp at night.","ar":"هاجم ديناصور ضخم المخيم ليلاً."},
+      {"text":"They escaped and hid in a cave until morning.","ar":"هربوا واختبأوا في كهف حتى الصباح."}
+    ]},
+    {"title":"Chapter Four","titleAr":"الفصل الرابع","keywords":["village","people","king","help"],"paragraphs":[
+      {"text":"In the lost world, they found a village of brave people.","ar":"في العالم المفقود، وجدوا قرية من الناس الشجعان."},
+      {"text":"The people needed help against the dangerous ape-men.","ar":"كان الناس يحتاجون المساعدة ضد رجال القردة الخطرين."},
+      {"text":"Edward and his friends fought with courage.","ar":"قاتل إدوارد وأصدقاؤه بشجاعة."},
+      {"text":"The village was saved, and the explorers became heroes.","ar":"تم إنقاذ القرية، وأصبح المستكشفون أبطالاً."}
+    ]},
+    {"title":"Chapter Five","titleAr":"الفصل الخامس","keywords":["return","home","story","proof"],"paragraphs":[
+      {"text":"Finally, the team returned to London with proof.","ar":"أخيراً، عاد الفريق إلى لندن ومعهم الدليل."},
+      {"text":"They showed everyone a baby dinosaur from the lost world.","ar":"أظهروا للجميع ديناصوراً صغيراً من العالم المفقود."},
+      {"text":"Now everyone believed Professor Challenger.","ar":"الآن صدق الجميع البروفيسور تشالنجر."},
+      {"text":"Edward became a famous journalist and a true hero.","ar":"أصبح إدوارد صحفياً مشهوراً وبطلاً حقيقياً."}
+    ]}
+  ],
+  "dictionary":{
+    "world":["العالم","wɜːrld","noun"],"journey":["رحلة","ˈdʒɜːr.ni","noun"],"journalist":["صحفي","ˈdʒɜːr.nə.lɪst","noun"],"professor":["أستاذ جامعي / بروفيسور","prəˈfes.ər","noun"],"dangerous":["خطير","ˈdeɪn.dʒər.əs","adjective"],"strange":["غريب","streɪndʒ","adjective"],"angry":["غاضب","ˈæŋ.ɡri","adjective"],"scientist":["عالم","ˈsaɪ.ən.tɪst","noun"],"discovered":["اكتشف","dɪˈskʌv.ərd","verb"],"believed":["صدّق / اعتقد","bɪˈliːvd","verb"],"decided":["قرر","dɪˈsaɪ.dɪd","verb"],"travelled":["سافر","ˈtræv.əld","verb"],"forest":["غابة","ˈfɒr.ɪst","noun"],"cliff":["منحدر / جرف","klɪf","noun"],"climbed":["تسلق","klaɪmd","verb"],"dinosaur":["ديناصور","ˈdaɪ.nə.sɔːr","noun"],"attacked":["هاجم","əˈtækt","verb"],"escaped":["هرب","ɪˈskeɪpt","verb"],"village":["قرية","ˈvɪl.ɪdʒ","noun"],"brave":["شجاع","breɪv","adjective"],"courage":["شجاعة","ˈkʌr.ɪdʒ","noun"],"heroes":["أبطال","ˈhɪə.roʊz","noun"],"returned":["عاد","rɪˈtɜːrnd","verb"],"proof":["دليل","pruːf","noun"],"famous":["مشهور","ˈfeɪ.məs","adjective"],"hero":["بطل","ˈhɪə.roʊ","noun"]
+  }
+};
+const JOURNEY = {
+  "id":"a-journey-through-time","title":"A Journey Through Time","titleAr":"رحلة عبر الزمن","emoji":"🏛️","color":"#2563eb",
+  "chapters":[
+    {"title":"Introduction","titleAr":"المقدمة","keywords":["museum","archaeological","artifacts","civilization"],"paragraphs":[
+      {"text":"Since the Grand Egyptian Museum opened its doors to the public on 4 November 2025, it has been described as the largest archaeological museum in the world.","ar":"منذ أن فتح المتحف المصري الكبير أبوابه للجمهور في 4 نوفمبر 2025، وُصف بأنه أكبر متحف أثري في العالم."},
+      {"text":"Located near the famous Pyramids of Giza, the museum covers 45,000 square meters and houses more than 100,000 artifacts from ancient Egypt.","ar":"يقع المتحف بالقرب من أهرامات الجيزة الشهيرة، ويمتد على مساحة 45,000 متر مربع ويضم أكثر من 100,000 قطعة أثرية من مصر القديمة."},
+      {"text":"Among these treasures is the complete collection of Tutankhamun, displayed together for the first time in history.","ar":"ومن بين هذه الكنوز المجموعة الكاملة لتوت عنخ آمون، المعروضة معاً لأول مرة في التاريخ."},
+      {"text":"The impressive Grand Staircase alone features 87 colossal royal statues, arranged in chronological order.","ar":"الدرج الكبير المثير للإعجاب وحده يضم 87 تمثالاً ملكياً ضخماً، مرتبة بترتيب زمني."}
+    ]},
+    {"title":"Design","titleAr":"التصميم","keywords":["curators","designing","dynasties","multilingual"],"paragraphs":[
+      {"text":"Designing a museum of this scale is no simple task.","ar":"تصميم متحف بهذا الحجم ليس مهمة سهلة."},
+      {"text":"Curators must make careful decisions about which objects to display and what stories to tell.","ar":"يجب على أمناء المتحف اتخاذ قرارات دقيقة حول القطع التي يعرضونها والقصص التي يحكونها."},
+      {"text":"At the GEM, the journey begins in prehistory and moves forward through the great dynasties of ancient Egypt.","ar":"في المتحف المصري الكبير، تبدأ الرحلة من ما قبل التاريخ وتتقدم عبر الأسر العظيمة في مصر القديمة."},
+      {"text":"Multilingual labels, interactive screens, and guided tours make the experience enjoyable for visitors of all ages.","ar":"اللافتات متعددة اللغات والشاشات التفاعلية والجولات المصحوبة بمرشد تجعل التجربة ممتعة للزوار من جميع الأعمار."}
+    ]},
+    {"title":"Education","titleAr":"التعليم","keywords":["education","heritage","students","memorable"],"paragraphs":[
+      {"text":"One of the most exciting aspects of the GEM is its strong focus on education.","ar":"أحد أكثر جوانب المتحف المصري الكبير إثارة هو تركيزه القوي على التعليم."},
+      {"text":"School trips, workshops, and special programs are available to students across Egypt.","ar":"الرحلات المدرسية وورش العمل والبرامج الخاصة متاحة للطلاب في جميع أنحاء مصر."},
+      {"text":"They give young people the opportunity to connect with their heritage in a hands-on and memorable way.","ar":"تمنح الشباب فرصة للتواصل مع تراثهم بطريقة عملية لا تُنسى."},
+      {"text":"Unlike many museums that are mainly designed for tourists, the GEM plays an important educational role for Egyptian students.","ar":"على عكس العديد من المتاحف المصممة أساساً للسياح، يلعب المتحف المصري الكبير دوراً تعليمياً مهماً للطلاب المصريين."}
+    ]},
+    {"title":"Science","titleAr":"العلم والحفاظ","keywords":["conservation","science","technology","landmark"],"paragraphs":[
+      {"text":"The GEM is not only a place to view ancient objects; it is also a space where science and conservation come together.","ar":"المتحف المصري الكبير ليس مكاناً لمشاهدة القطع القديمة فقط، بل هو أيضاً مساحة يجتمع فيها العلم والحفاظ على الآثار."},
+      {"text":"Conservation laboratories inside the museum allow experts to study and restore artifacts using the latest technology.","ar":"معامل الترميم داخل المتحف تسمح للخبراء بدراسة وترميم القطع الأثرية باستخدام أحدث التقنيات."},
+      {"text":"The collection continues to grow, develop, and surprise its visitors.","ar":"المجموعة تستمر في النمو والتطور ومفاجأة زوارها."},
+      {"text":"The museum has firmly established itself as an important cultural landmark.","ar":"أثبت المتحف نفسه بقوة كمعلم ثقافي مهم."}
+    ]}
+  ],
+  "dictionary":{
+    "museum":["متحف","mjuːˈziː.əm","noun"],"opened":["فتح","ˈoʊ.pənd","verb"],"archaeological":["أثري","ˌɑːr.ki.əˈlɒdʒ.ɪ.kəl","adjective"],"located":["يقع","ˈloʊ.keɪ.tɪd","verb"],"pyramids":["أهرامات","ˈpɪr.ə.mɪdz","noun"],"covers":["يغطي","ˈkʌv.ərz","verb"],"houses":["يضم","ˈhaʊ.zɪz","verb"],"artifacts":["قطع أثرية","ˈɑːr.tɪ.fækts","noun"],"treasures":["كنوز","ˈtreʒ.ərz","noun"],"displayed":["معروض","dɪˈspleɪd","verb"],"staircase":["درج كبير","ˈsteər.keɪs","noun"],"chronological":["زمني","ˌkrɒn.əˈlɒdʒ.ɪ.kəl","adjective"],"civilization":["حضارة","ˌsɪv.əl.aɪˈzeɪ.ʃən","noun"],"designing":["تصميم","dɪˈzaɪ.nɪŋ","verb"],"curators":["أمناء المتحف","kjʊˈreɪ.tərz","noun"],"dynasties":["أسر حاكمة","ˈdaɪ.nə.stiz","noun"],"multilingual":["متعدد اللغات","ˌmʌl.tiˈlɪŋ.ɡwəl","adjective"],"interactive":["تفاعلي","ˌɪn.tərˈæk.tɪv","adjective"],"education":["التعليم","ˌedʒ.ʊˈkeɪ.ʃən","noun"],"heritage":["تراث","ˈher.ɪ.tɪdʒ","noun"],"memorable":["لا يُنسى","ˈmem.ər.ə.bəl","adjective"],"conservation":["الحفاظ / الترميم","ˌkɒn.sərˈveɪ.ʃən","noun"],"laboratories":["معامل","ləˈbɒr.ə.tər.iz","noun"],"technology":["التكنولوجيا","tekˈnɒl.ə.dʒi","noun"],"generations":["أجيال","ˌdʒen.əˈreɪ.ʃənz","noun"],"landmark":["معلم بارز","ˈlænd.mɑːrk","noun"],"established":["أثبت نفسه","ɪˈstæb.lɪʃt","verb"]
+  }
+};
+
+let library=seed(), prog=JSON.parse(localStorage.getItem(PROG)||'{}'), currentId=null, currentCh=0, fontSize=parseInt(localStorage.getItem('aqlani_font')||'19'), DICT={};
+const IRREG={"open":["open","opened","opened","opening"],"describe":["describe","described","described","describing"],"locate":["locate","located","located","locating"],"display":["display","displayed","displayed","displaying"],"arrange":["arrange","arranged","arranged","arranging"],"offer":["offer","offered","offered","offering"],"present":["present","presented","presented","presenting"],"design":["design","designed","designed","designing"],"develop":["develop","developed","developed","developing"],"preserve":["preserve","preserved","preserved","preserving"],"establish":["establish","established","established","establishing"],"make":["make","made","made","making"],"tell":["tell","told","told","telling"],"begin":["begin","began","begun","beginning"],"understand":["understand","understood","understood","understanding"],"give":["give","gave","given","giving"],"grow":["grow","grew","grown","growing"],"come":["come","came","come","coming"],"include":["include","included","included","including"],"view":["view","viewed","viewed","viewing"],"study":["study","studied","studied","studying"],"restore":["restore","restored","restored","restoring"],"allow":["allow","allowed","allowed","allowing"],"play":["play","played","played","playing"],"continue":["continue","continued","continued","continuing"],"keep":["keep","kept","kept","keeping"],"move":["move","moved","moved","moving"],"help":["help","helped","helped","helping"],"feature":["feature","featured","featured","featuring"],"house":["house","housed","housed","housing"],"cover":["cover","covered","covered","covering"],"go":["go","went","gone","going"],"see":["see","saw","seen","seeing"],"take":["take","took","taken","taking"],"find":["find","found","found","finding"],"know":["know","knew","known","knowing"],"think":["think","thought","thought","thinking"],"say":["say","said","said","saying"],"get":["get","got","gotten","getting"]};
+function saveProg(){localStorage.setItem(PROG,JSON.stringify(prog))}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function conjFor(word){let base=word.toLowerCase().replace(/[^a-z]/g,'');let b=base;if(IRREG[b]){let c=IRREG[b];return `<b>تصريفات الفعل:</b> <span>${c[0]}</span> • الماضي: <span>${c[1]}</span> • التصريف الثالث: <span>${c[2]}</span> • اسم الفاعل: <span>${c[3]}</span>`}if(b.endsWith('ies'))b=b.slice(0,-3)+'y';else if(b.endsWith('es'))b=b.slice(0,-2);else if(b.endsWith('s')&&!b.endsWith('ss'))b=b.slice(0,-1);if(b.endsWith('ied'))b=b.slice(0,-3)+'y';else if(b.endsWith('ed')&&b.length>3)b=b.slice(0,-2);if(b.endsWith('ing')&&b.length>4)b=b.slice(0,-3);let past,pp,ing;if(b.endsWith('e')){past=b+'d';pp=b+'d';ing=b.slice(0,-1)+'ing'}else if(b.endsWith('y')&&!/[aeiou]y$/.test(b)){past=b.slice(0,-1)+'ied';pp=past;ing=b.slice(0,-1)+'ying'}else{past=b+'ed';pp=b+'ed';ing=b+'ing'}return `<b>تصريفات الفعل:</b> <span>${b}</span> • الماضي: <span>${past}</span> • التصريف الثالث: <span>${pp}</span> • اسم الفاعل: <span>${ing}</span>`}
+function toggleSide(o){document.getElementById('sidebar').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o);renderSide()}
+function closeBar(){document.getElementById('wordbar').classList.remove('show')}
+function speakWord(){let w=document.getElementById('wbWord').textContent;if(!w)return;let u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function renderSide(){let el=document.getElementById('sideList');el.innerHTML=library.map(s=>`<div class="story-item" onclick="openStory('${s.id}');toggleSide(false)"><div class="c" style="background:${s.color||'#b45309'}">${esc(s.emoji||'📖')}</div><div><b>${esc(s.titleAr||s.title)}</b><br><small style="color:var(--soft)">${esc(s.title)} • ${s.chapters.length} فصل/قسم</small></div></div>`).join('')}
+function renderChapters(){let ch=document.getElementById('chapters');ch.innerHTML='';if(!currentId){ch.innerHTML='<button class="active">🏠 الرئيسية</button>';library.forEach(s=>{let b=document.createElement('button');b.textContent=s.titleAr||s.title;b.onclick=()=>openStory(s.id);ch.appendChild(b)});return}let s=library.find(x=>x.id===currentId);let home=document.createElement('button');home.textContent='🏠 الرئيسية';home.onclick=goHome;ch.appendChild(home);s.chapters.forEach((c,i)=>{let b=document.createElement('button');b.textContent=(c.titleAr||c.title)+' • '+(c.title||'');b.className=i===currentCh?'active':'';b.onclick=()=>{currentCh=i;renderReader()};ch.appendChild(b)})}
+function goHome(){currentId=null;renderChapters();renderHome()}
+function renderHome(){let main=document.getElementById('main');document.getElementById('headerEn').textContent='Aqlani Library';let cards=library.map(s=>{let p=prog[s.id]||{clicked:0,total:0};let pct=p.total?Math.round(p.clicked/p.total*100):0;return `<div class="card" style="padding:0;overflow:hidden"><div class="thumb" style="background:linear-gradient(135deg,${s.color||'#b45309'},#111)" onclick="openStory('${s.id}')"><span class="play">▶ افتح الرواية</span><span style="font-size:26px">${esc(s.title)}<small>${esc(s.titleAr||'')} • ${s.chapters.length} فصل/قسم</small></span></div><div class="meta"><div><b>${esc(s.titleAr||s.title)}</b><br><span>${esc(s.title)} • تقدمك ${pct}%</span></div><button class="btn primary" onclick="openStory('${s.id}')">افتح</button></div></div>`}).join('');main.innerHTML=`<h1>مكتبة عقلاني<span class="en">Aqlani Library</span></h1><p class="sub">اضغط على أي رواية، اضغط على أي كلمة لتعرف معناها، واضغط على أي جملة لتعرف ترجمتها كاملة.</p><div class="grid">${cards}</div><footer>صُنع بحب من <b>عبدالله قريطم</b> - قناة <b>عقلاني</b><br><a href="https://www.youtube.com/@aqlani360">www.youtube.com/@aqlani360</a><br>مكتبة تفاعلية مجانية لتعلم الإنجليزية</footer>`}
+function getStory(id){return library.find(s=>s.id===id)}
+function openStory(id){currentId=id;let s=getStory(id);currentCh=(prog[id]&&prog[id].chapter)||0;DICT=s.dictionary||{};document.getElementById('headerEn').textContent=s.title;renderChapters();renderReader()}
+function totalWords(s){let n=0;s.chapters.forEach(c=>c.paragraphs.forEach(p=>{n+=p.text.split(/\s+/).length}));return n}
+function renderReader(){let s=getStory(currentId);let c=s.chapters[currentCh];renderChapters();let p=prog[currentId]||{clicked:0,total:totalWords(s),chapter:0};let pct=p.total?Math.round((p.clicked||0)/p.total*100):0;let htmlParas=c.paragraphs.map((para,pi)=>{let words=para.text.split(/\s+/).map(raw=>{let m=raw.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'’\-]*)([^A-Za-z]*)$/);if(!m)return raw;return `${m[1]}<span class="w" data-w="${m[2].toLowerCase()}" data-disp="${m[2]}">${m[2]}</span>${m[3]}`}).join(' ');return `<p class="sent" data-pi="${pi}">${words}</p>`}).join('');let main=document.getElementById('main');main.innerHTML=`<h1>${esc(c.titleAr||c.title)}<span class="en">${esc(c.title||'')}</span></h1><p class="sub">${esc(s.titleAr||'')} • ${esc(s.title)} • اضغط على أي كلمة للمعنى، أو اضغط على الجملة كلها للترجمة الكاملة.</p><div class="progress"><i style="width:${pct}%"></i></div><p class="hint">تقدمك: ${p.clicked||0} كلمة من ${p.total} • ${pct}%</p><div class="card"><div class="story" style="font-size:${fontSize}px">${htmlParas}</div></div><div class="card"><h3>⭐ كلمات مهمة</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${(c.keywords||Object.keys(DICT).slice(0,8)).map(k=>`<button class="btn" onclick="openWord('${k}','${k}')">${k} • ${esc(DICT[k]?DICT[k][0]:'')}</button>`).join('')}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="prevCh()">⬅ السابق</button><button class="btn primary" onclick="nextCh()">التالي ➡</button><button class="btn" onclick="goHome()">🏠 الرئيسية</button></div><footer>صُنع بحب من <b>عبدالله قريطم</b> - قناة <b>عقلاني</b><br><a href="https://www.youtube.com/@aqlani360">www.youtube.com/@aqlani360</a></footer>`;document.querySelectorAll('.w').forEach(el=>el.onclick=(e)=>{e.stopPropagation();openWord(el.dataset.w,el.dataset.disp,el)});document.querySelectorAll('.sent').forEach(el=>el.onclick=()=>openSentence(el,c.paragraphs[+el.dataset.pi]));window.scrollTo({top:0,behavior:'smooth'})}
+function prevCh(){if(currentCh>0){currentCh--;renderReader()}}function nextCh(){let s=getStory(currentId);if(currentCh<s.chapters.length-1){currentCh++;renderReader()}}
+function lookup(key){if(DICT[key])return DICT[key];const F={"the":["ال","ðə"],"a":["a","ə"],"and":["و","ænd"],"to":["إلى","tuː"],"of":["من","ʌv"],"in":["في","ɪn"],"is":["يكون","ɪz"],"it":["إنه","ɪt"],"has":["لديه","hæz"],"are":["يكونوا","ɑːr"],"this":["هذا","ðɪs"],"that":["ذلك","ðæt"],"for":["لـ","fɔːr"],"with":["مع","wɪð"],"from":["من","frɒm"],"on":["في","ɒn"],"by":["بواسطة","baɪ"],"as":["كـ","æz"],"at":["في","æt"],"not":["ليس","nɒt"],"also":["أيضاً","ˈɔːl.soʊ"],"but":["لكن","bʌt"],"or":["أو","ɔːr"]};if(F[key])return [F[key][0],F[key][1],"word"];return ["كلمة جديدة","—","word"]}
+function openWord(key,disp,el){if(el){document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));el.classList.add('on')}let info=lookup(key);let word=disp||key;document.getElementById('wbWord').textContent=word;document.getElementById('wbPron').textContent='/ '+info[1]+' /';document.getElementById('wbAr').textContent=info[0];document.getElementById('wbType').textContent='النوع: '+info[2];let cj=document.getElementById('wbConj');if(info[2]==='verb'){cj.style.display='block';cj.innerHTML=conjFor(word)}else cj.style.display='none';document.getElementById('wbSent').style.display='none';document.getElementById('wordbar').classList.add('show');let s=getStory(currentId);if(s){prog[currentId]=prog[currentId]||{clicked:0,total:totalWords(s),chapter:0,words:[]};if(!prog[currentId].words)prog[currentId].words=[];if(!prog[currentId].words.includes(key)){prog[currentId].words.push(key);prog[currentId].clicked=prog[currentId].words.length;prog[currentId].chapter=currentCh;saveProg()}}}
+function openSentence(el,para){document.getElementById('wbWord').textContent='ترجمة الجملة كاملة';document.getElementById('wbPron').textContent=para.text;document.getElementById('wbAr').textContent=para.ar||'ترجمة الجملة';document.getElementById('wbType').textContent='ترجمة جملة كاملة • Sentence';document.getElementById('wbConj').style.display='none';let sj=document.getElementById('wbSent');sj.style.display='block';sj.innerHTML='<b>الجملة بالإنجليزي:</b><br><span>'+esc(para.text)+'</span>';document.getElementById('wordbar').classList.add('show');let u=new SpeechSynthesisUtterance(para.text);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+if(localStorage.getItem('aqlani_dark')==='1')document.body.classList.add('dark');
+renderSide();goHome();
+</script></body></html>
